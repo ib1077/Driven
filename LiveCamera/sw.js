@@ -1,0 +1,1 @@
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('<meta charset=utf-8>通信できません。規制・路面状況は未確認です。接続後に再読み込みしてください。',{headers:{'Content-Type':'text/html'}})))})
