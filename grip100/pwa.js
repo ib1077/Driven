@@ -59,7 +59,7 @@
     });
   }
   async function register(){
-    // navigator.serviceWorker.ready could refer to the enclosing book.
+    // navigator.serviceWorker.ready could refer to an enclosing app.
     const known=await sw.getRegistration(base.href);
     if(known && known.scope===base.href && known.active)reg=known;
     try{reg=await sw.register(new URL('sw.js',base).href,{scope:base.href,updateViaCache:'none'})}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101820">
-<meta name="grip-version" content="0.0.11">
+<meta name="grip-version" content="0.0.12">
 <meta name="application-name" content="GRIP 100">
 <meta name="description" content="カーブや加減速で変化する四輪のグリップと体感Gを見比べる雪国峠とドリフターズ。">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <script defer src="./pwa.js"></script>
-<title>GRIP 100 ｜雪国峠とドリフターズ v0.0.11</title>
+<title>GRIP 100 ｜雪国峠とドリフターズ v0.0.12</title>
 <style>
 :root{color-scheme:dark;--bg:#0a1425;--lime:#ddff48;--green:#4bf4bd;--gold:#ffd13f;--red:#ff6f67;--white:#f6faff;--mute:#b3c4db;--rule:#304159;--cap:12px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1233,7 +1233,7 @@ body{background:#0b1118;--mt:#80efd0;--line7:#2a3947;--c7:#13202c;--sub7:#aebed0
 </defs></svg>
 <main id="start7" class="v7">
 <header class="nav7"><h1><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" stroke-dasharray="68 20" transform="rotate(132 18 18)" stroke-width="3.4"/><path d="M18 4v4M4 18h4m20 0h4" stroke-width="3"/><path fill="currentColor" stroke="none" d="M15 16 27 9l-7 12-6 1z"/><circle cx="17" cy="19" r="2" fill="currentColor"/></svg>GRIP<b>100</b></h1>
-<button id="version11" title="長押しで更新確認">v0.0.11</button><button id="gear11" aria-label="走行設定">⚙</button><button id="lessonOpen"><svg><use href="#bookIcon"/></svg>基礎教室</button><button id="guide" aria-label="使い方と更新"><svg><use href="#helpIcon"/></svg></button></header>
+<button id="version11" title="長押しで更新確認">v0.0.12</button><button id="gear11" aria-label="走行設定">⚙</button><button id="lessonOpen"><svg><use href="#bookIcon"/></svg>基礎教室</button><button id="guide" aria-label="使い方と更新"><svg><use href="#helpIcon"/></svg></button></header>
 <div class="grid7">
 <section id="cover7">
  <canvas id="plan7" aria-label="コース全景"></canvas>
@@ -1260,7 +1260,7 @@ body{background:#0b1118;--mt:#80efd0;--line7:#2a3947;--c7:#13202c;--sub7:#aebed0
 <main id="ride7" class="v7" hidden>
  <section id="world7">
  <canvas id="ground8" aria-hidden="true"></canvas><canvas id="screen7" aria-label="走行画面"></canvas>
- <header class="top7"><button id="home7"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>設定</button><span id="track7"></span><button id="wide7">全景</button><button id="sight10" title="中央をタップして表示を戻す" aria-label="レバーと速度だけを表示" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></header>
+ <header class="top7"><button id="home7"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>設定</button><span id="track7"></span><button id="wide7" title="視点切替">全景2D</button><button id="sight10" title="中央をタップして表示を戻す" aria-label="レバーと速度だけを表示" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.5"/></svg></button></header>
  <div id="vel7"><span id="where10"></span><strong id="speed7"></strong> km/h<small id="action7"></small><span id="steer7"></span></div>
  <button id="hud7" title="タップで計器サイズを変更"><canvas id="data7"></canvas></button>
  <button id="meters7" hidden>計器</button>
@@ -1283,7 +1283,7 @@ body{background:#0b1118;--mt:#80efd0;--line7:#2a3947;--c7:#13202c;--sub7:#aebed0
 <dialog class="v7 pop7" id="summary7"><div id="scores7"></div><div class="pair7"><button id="review7">走行に戻る</button><button id="redo7">もう一度</button></div><button id="exit7">設定へ戻る</button></dialog>
 <dialog class="v7 pop7" id="help7box"><header><h2>GRIP 100 の見方</h2><button id="dismiss7" aria-label="閉じる"><svg><use href="#cross"/></svg></button></header>
 <article>
-<h3>視点を変える</h3><p>右上のボタンで、前方を広く見渡す視点 → 近くからの俯瞰 → 全景 → 前方の順に切り替わります。畑の全景は広域表示です。速度が速すぎると感じたら、下の「1×」で再生をゆっくりにできます。手動でも使えます。</p><h3>横画面で手動走行</h3><p>スマホを横にすると、左にハンドルと四輪の計器、右にペダルと速度が並びます。目のボタンか画面中央をタップすると、レバーと速度の数字だけに。もう一度中央をタップすると元に戻ります。端末を回転すると一時停止します。</p><h3>四輪の計器をタップ</h3>
+<h3>視点を変える</h3><p>右上のボタンで「近景3D」（車のすぐ後ろから道路と地平線を見る）と「全景2D」（上から広く観察）を切り替えます。ボタンには切替先が表示されます。畑の全景は広域表示です。速度が速すぎると感じたら、下の「1×」で再生をゆっくりにできます。手動でも使えます。</p><h3>横画面で手動走行</h3><p>スマホを横にすると、左にハンドルと四輪の計器、右にペダルと速度が並びます。目のボタンか画面中央をタップすると、レバーと速度の数字だけに。もう一度中央をタップすると元に戻ります。端末を回転すると一時停止します。</p><h3>四輪の計器をタップ</h3>
 <p>標準 → 大 → 小 → 非表示の順に切り替わります。前輪は上、左輪は左。真ん中の黄色い点は体に感じる力の向き、周りの４つの輪はタイヤのグリップです。</p>
 <p>荷重がかかると輪が広がり、抜けると縮みます。乾燥路で均等に荷重がかかった１輪を100とします。点線の円が100。凍結路では小さくなるので、大きくして観察できます。</p>
 <p>↑ 加速　↓ 制動　← 左へ　→ 右へ<br>白い矢印は出せた力です。<b>緑</b>は余裕あり、黄は８割以上、赤は限界。赤い点線は不足した分で、長い場合は途中まで表示します。大きい計器の数値は「必要な力 / 限界」です。</p>
@@ -1302,7 +1302,7 @@ body{background:#0b1118;--mt:#80efd0;--line7:#2a3947;--c7:#13202c;--sub7:#aebed0
   <div class="pwaTop">
    <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="1.7" width="13" height="20.6" rx="2.8"/><path d="M10 19.2h4M12 6v8m-3.8-3.5L12 14.3l3.8-3.8"/></svg>
    <h3 id="installTitle">ホーム画面に追加</h3>
-   <span>v0.0.11</span>
+   <span>v0.0.12</span>
   </div>
   <div id="installInfo">
    <p class="minor" id="installHow">専用アイコンから走行画面を直接開けます。</p>
@@ -1736,87 +1736,150 @@ function ground(g,w,h,x,y,k,a,px,py){
  g.restore()
  if(mode==='field'&&circuit11){g.save();g.translate(px,py);g.rotate(a);g.scale(k,k);g.translate(-x,y);loop11(g);g.restore()}
 }
-// A flat track drawn into an oblique projection. Overlay positions share the
-// ground transform, so wheel paths stay attached to the road as it recedes.
+// v0.0.12: perspective chase view; render only, never feed camera state into physics.
 function look8(g,w,h,both,focus,other){
- const field=mode==='field',solo=mode!=='auto',multi=!solo,land=w>h*1.24;
- const far=hyp(focus.x-other.x,focus.y-other.y);
- const follow9=solo||!ghost9?0:clip((28-far)/10,0,1);const inset=.35*follow9;
- const x=focus.x+(other.x-focus.x)*inset,y=focus.y+(other.y-focus.y)*inset;
- const big=hudSize===2;
- const mm=multi?(focus.s+(other.s-focus.s)*inset):focus.s;
- const rotation=multi?-clip(mm/R,0,pi/2):-focus.h;
- const ahead=field?0:clip((mm+38)/38,0,1)*clip((arc+5-mm)/24,0,1);
- const a=rotation-(multi?.11:.22)*ahead;
- const c=cs(a),s=sn(a);
- const px=w*(land||multi?.50:.465);
- const posH=big&&!land?.405:field?.49:multi?.485:.51;
- const py=h*(land?(solo?.56:.53):posH);
- const k0=land?Math.min(24,h/20,w/35):Math.min(31,w/16.6,h/(solo?28:27));
- const zoom=field?1:clip(1-(speed-30)/300,.82,1);
- const k=k0*zoom*(1-follow9*clip((far-3)/28,0,.47));
- const horizon=field?0:land?Math.min(44,h*.18):Math.min(52,Math.max(37,h*.1));
- const reach=field?Math.max(34,py/k+10):135;
- const l=Math.max(.0002,k/Math.max(10,py-horizon)-1/reach);
- const texture=$('ground8');
- const zBack=(h-py)/(k+(h-py)*l)+1;
- const wx=Math.max(px,w-px)/k*(1+reach*l)+2;
- const density=Math.min(15,1590/(reach+zBack),1900/(2*wx));
- // Quantized sizes avoid reallocating canvases as the camera follows two cars.
- const cw=1920,ch=1616;
- if(texture.width!==cw||texture.height!==ch){texture.width=cw;texture.height=ch}
- const cx=cw*.5,cy=ch-zBack*density;
- const tg=texture.getContext('2d',{alpha:false});
- tg.setTransform(1,0,0,1,0,0);
- ground(tg,cw,ch,x,y,density,a,cx,cy);
- texture.style.transformOrigin=cx+'px '+cy+'px';
- texture.style.left=px-cx+'px';texture.style.top=py-cy+'px';
- const q=k/density;
- texture.style.transform='matrix3d('+q+',0,0,0,0,'+q+',0,'+(-l/density)+',0,0,1,0,0,0,0,1)';
- const loc=(X,Y)=>{
-   const z=(Y-y)*c-(X-x)*s;
-   const factor=k/Math.max(.14,1+l*z);
-   return [px+factor*((X-x)*c+(Y-y)*s),py-z*factor,factor,z];
- };
- const order=multi&&ghost9?[1,0]:[0];
+ const field=mode==='field',winter=road6>=2;
+ // Camera follows behind the car; a small slip-angle blend keeps the road in sight.
+ const beta=Math.atan2(focus.v,Math.max(1,focus.u));
+ const heading=focus.h+clip(beta*.32,-.36,.36),c=cs(heading),s=sn(heading);
+ const back=6.6,height=2.65,ox=focus.x-back*s,oy=focus.y-back*c;
+ const f=Math.min(h*.98,w*.80),cx=w*.5,hy=h*.26,near=.40;
+ const local=([x,y,z=0])=>[(x-ox)*c-(y-oy)*s,(x-ox)*s+(y-oy)*c,z-height];
+ const screen=([x,d,z])=>[cx+f*x/d,hy-f*z/d];
+ // Clip against the near plane before perspective division.
+ function clipped(points){
+  const a=points.map(local),b=[];
+  for(let i=0;i<a.length;i++){
+   const p=a[i],q=a[(i+1)%a.length],inside=p[1]>=near,next=q[1]>=near;
+   if(inside)b.push(p);
+   if(inside!==next){const t=(near-p[1])/(q[1]-p[1]);b.push(p.map((v,j)=>v+(q[j]-v)*t))}
+  }
+  return b.map(screen);
+ }
+ function poly(points,color,stroke){
+  const a=clipped(points);if(a.length<3)return;
+  g.beginPath();a.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();
+  g.fillStyle=color;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=.7;g.stroke()}
+ }
+ function segment(a,b,color,width=1){
+  let p=local(a),q=local(b);if(p[1]<near&&q[1]<near)return;
+  if(p[1]<near||q[1]<near){const t=(near-p[1])/(q[1]-p[1]),r=p.map((v,j)=>v+(q[j]-v)*t);if(p[1]<near)p=r;else q=r}
+  line7(g,[screen(p),screen(q)],color,width)
+ }
+ const sky=g.createLinearGradient(0,0,0,hy);
+ sky.addColorStop(0,winter?'#54778f':'#417da6');sky.addColorStop(1,winter?'#e2edf2':'#d0e5e8');
+ g.fillStyle=sky;g.fillRect(0,0,w,hy+1);
+ const land=g.createLinearGradient(0,hy,0,h);
+ land.addColorStop(0,winter?'#cfdee5':scenery?'#a1b28a':'#70878b');
+ land.addColorStop(1,winter?'#aebfc9':scenery?'#6e8456':'#304751');
+ g.fillStyle=land;g.fillRect(0,hy,w,h-hy);
+ if(scenery){
+  // Low distant ridgeline, rotating continuously with the camera.
+  g.beginPath();g.moveTo(0,hy);
+  for(let x=0;x<=w+8;x+=8){const a=heading+Math.atan2(x-cx,f);g.lineTo(x,hy-h*(.008+.024*(1+sn(a*5)+.32*sn(a*11))))}
+  g.lineTo(w,hy);g.closePath();g.fillStyle=winter?'#a4b8c3':'#8caa9a';g.fill();
+ }
+ // World-fixed guide grid (or field furrows). The horizon stays visible.
+ const gx=Math.floor(ox/10)*10,gy=Math.floor(oy/10)*10;
+ for(let i=-10;i<=10;i++){
+  const color=scenery?'#ffffff24':'#c7e4e326';
+  segment([gx+i*10,gy-110,0],[gx+i*10,gy+110,0],color);
+  segment([gx-110,gy+i*10,0],[gx+110,gy+i*10,0],color)
+ }
+ const roadColor=['#52616b','#3e505b','#a0b5c3','#7896a9'][road6];
+ // Each strip is in world coordinates, including edges and dashed centreline.
+ function ribbon(get,start,end,step,left,right,color,z=0){
+  const pieces=[];
+  for(let t=start;t<end;t+=step){
+   const u=Math.min(t+step,end),p=[get(t,left),get(t,right),get(u,right),get(u,left)].map(a=>[...a,z]);
+   const depth=p.reduce((sum,a)=>sum+local(a)[1],0)/4;
+   if(depth>-step-3)pieces.push([depth,p])
+  }
+  pieces.sort((a,b)=>b[0]-a[0]);for(const [,p] of pieces)poly(p,color);
+ }
  if(!field){
-  for(let t=1;t<arc;t+=7){
-   const P=guidePath(t,-2.52),[X,Y,m,z]=loc(...P);
-   if(z<0||Y<40||X<0||X>w)continue;
-   const b=clip(m*.48,2,9);
-   g.fillStyle='#1b2735';g.fillRect(X-b,Y-b,b*2,b*2);
-   line7(g,[[X-.38*b,Y-.64*b],[X+.35*b,Y],[X-.38*b,Y+.64*b]],'#ffda83',Math.max(1,b*.32));
+  ribbon(guidePath,-100,115,2,-2.55,6.55,winter?'#e6eef0':'#b7b6a0');
+  ribbon(guidePath,-100,115,2,-2,6,roadColor);
+  for(const d of [-1.92,5.92])ribbon(guidePath,-100,115,2,d-.055,d+.055,'#f4f7ee',.012);
+  for(let t=-100;t<115;t+=4.8)ribbon(guidePath,t,t+2.4,1.2,1.93,2.07,'#f7f7eb',.015);
+  if(winter||scenery)for(const d of [-.8,.8,3.2,4.8])ribbon(guidePath,-100,115,2,d-.15,d+.15,'#233d4a21',.008);
+  for(let t=-96;t<=108;t+=6)for(const d of [-2.55,6.55]){
+   const [x,y]=guidePath(t,d);
+   segment([x,y,0],[x,y,.78],'#e4e9e4',2);segment([x,y,.55],[x,y,.78],'#e6a54e',2)
+  }
+ }else if(circuit11){
+  // Same stadium as loop11: two 25 m straights joined by R25 half-circles.
+  const loop=(t,d)=>{
+   const r=25+d,half=25*pi;
+   if(t<half){const a=pi+t/25;return [37.8+r*cs(a),55-r*sn(a)]}
+   if(t<half+50)return [37.8+r,55-(t-half)];
+   if(t<2*half+50){const a=(t-half-50)/25;return [37.8+r*cs(a),5-r*sn(a)]}
+   return [37.8-r,5+t-2*half-50]
+  },length=2*25*pi+100;
+  ribbon(loop,0,length,1.6,-4,4,roadColor);
+  for(const d of [-4,4])ribbon(loop,0,length,1.6,d-.08,d+.08,'#f8f2dd',.01);
+  for(let t=0;t<length;t+=4)ribbon(loop,t,Math.min(t+2,length),1, -.08,.08,'#8cebd2',.02)
+ }else{
+  // The original free field has repeated 60 m practice plots.
+  for(let u=Math.floor(ox/60)-1;u<=Math.floor(ox/60)+1;u++)
+   for(let v=Math.floor(oy/60)-1;v<=Math.floor(oy/60)+1;v++){
+    const ring=(t,d)=>[u*60+30+d*cs(t),v*60+30+d*sn(t)];
+    for(const r of [13.8,17.2,20.5])ribbon(ring,0,tau,.14,r-.06,r+.06,'#d8e8e899',.012);
+   }
+ }
+ const order=mode==='auto'&&ghost9?[1,0]:[0];
+ // Recorded wheel tracks, clipped just like the road.
+ for(const j of order){
+  const arr=mode==='auto'?runs[j].frames:trail,stop=mode==='auto'?Math.min(arr.length-1,Math.floor(clock)):arr.length-1;
+  for(const side of mode==='auto'?[0]:[-1,1]){
+   let prev=null;
+   for(let i=Math.max(0,stop-480);i<=stop;i+=mode==='auto'?3:1){
+    const a=arr[i],p=[a.x+side*.78*cs(a.h),a.y-side*.78*sn(a.h),.025];
+    if(prev)segment(prev,p,j?'#8fffe6a0':mode==='auto'?'#5bd0ff':'#203a4d99',1.5);prev=p
+   }
   }
  }
- for(const j of order){
-  const f=both[j],arr=solo?trail:runs[j].frames;
-  const stop=solo?arr.length-1:Math.min(arr.length-1,Math.floor(clock));
-  for(const side of solo?[-1,1]:[0]){
-    const pts=[];
-    for(let i=stop;i>=0;i-=solo?1:2){
-      const p=arr[i],[X,Y,m,z]=loc(p.x+side*.78*cs(p.h),p.y-side*.78*sn(p.h));
-      if(z< -zBack)break;
-      pts.push([X,Y])
-    }
-    if(pts.length)line7(g,pts,solo?(scenery?'#172d4377':'#81c7df88'):j?'#90ffdf9e':'#50caff',solo?clip(.11*k,1.2,3):2.6,j?[6,5]:[])
+ // A small real 3D mesh. Tyres retain their four independent grip colours.
+ function vehicle(a,j){
+  const C=cs(a.h),S=sn(a.h),world=([x,y,z])=>[a.x+x*C+y*S,a.y-x*S+y*C,z];
+  const faces=[];
+  const face=(p,color)=>{const q=p.map(world);faces.push([q.reduce((n,v)=>n+local(v)[1],0)/q.length,q,color])};
+  function prism(x0,x1,y0,y1,z0,z1,col,top=col){
+   const A=[x0,y0,z0],B=[x1,y0,z0],C=[x1,y1,z0],D=[x0,y1,z0],E=[x0,y0,z1],F=[x1,y0,z1],G=[x1,y1,z1],H=[x0,y1,z1];
+   face([A,B,F,E],col);face([B,C,G,F],col);face([C,D,H,G],col);face([D,A,E,H],col);face([E,F,G,H],top)
   }
+  const blue=j?'#62c9a7':'#1679ba',light=j?'#a0efcf':'#45baf5',dark=j?'#32846e':'#15568c';
+  poly([[-1.06,-2.22,0],[1.06,-2.22,0],[1.06,2.05,0],[-1.06,2.05,0]].map(world),'#101b2466');
+  prism(-.91,.91,-2.06,2.08,.27,.76,dark,light);
+  const L=[-.86,-1.45,.77],R=[.86,-1.45,.77],FL=[-.86,1.45,.77],FR=[.86,1.45,.77];
+  const l=[-.60,-.66,1.38],r=[.60,-.66,1.38],fl=[-.60,.58,1.38],fr=[.60,.58,1.38];
+  face([L,R,r,l],'#233b4b');face([FL,FR,fr,fl],'#395569');
+  face([L,l,fl,FL],blue);face([R,r,fr,FR],blue);face([l,r,fr,fl],light);
+  for(const q of [-1,1]){
+   face([[q*.42,-2.07,.48],[q*.85,-2.07,.48],[q*.85,-2.07,.66],[q*.42,-2.07,.66]],a.pedal<-.03?'#ff392d':'#b73d38');
+   face([[q*.48,2.09,.49],[q*.84,2.09,.49],[q*.84,2.09,.65],[q*.48,2.09,.65]],'#fff4ce');
+  }
+  for(let i=0;i<4;i++){
+   const x=(i%2?.83:-.83),y=i<2?1.166:-1.484,t=a.tires[i],color=t.ratio>=1?'#ff7769':t.ratio>=.8?'#ffd172':'#7cf4ce';
+   const steer=i<2?a.steer:0,cs0=cs(steer),sn0=sn(steer);
+   const wheel=(u,v,z)=>[x+u*cs0+v*sn0,y-u*sn0+v*cs0,z];
+   const p=[wheel(-.18,-.39,.04),wheel(.18,-.39,.04),wheel(.18,.39,.04),wheel(-.18,.39,.04),wheel(-.18,-.39,.65),wheel(.18,-.39,.65),wheel(.18,.39,.65),wheel(-.18,.39,.65)];
+   for(const idx of [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]])face(idx.map(k=>p[k]),color)
+  }
+  faces.sort((a,b)=>b[0]-a[0]);g.save();if(j)g.globalAlpha=.60;
+  for(const [,p,color] of faces)poly(p,color,'#132f3d42');g.restore()
  }
- for(const j of order){
-   const f=both[j],[X,Y,m,z]=loc(f.x,f.y);
-   if(z< -zBack||Y>h+40||Y<16||X< -50||X>w+50)continue;
-   const size=clip(m,5,k*1.2);
-   car7(g,X,Y,a+f.h,size,j,f,j!==observe);
-   
- }
+ order.sort((a,b)=>local([both[b].x,both[b].y])[1]-local([both[a].x,both[a].y])[1]);
+ for(const j of order)vehicle(both[j],j)
 }
 function driveDraw(both){
  const v=pane($('screen7'));if(!v)return;
  const {w,h,g}=v,solo=mode!=='auto',field=mode==='field',focus=both[observe],other=both[1-observe]||focus;
- $('ground8').hidden=cam8!==0;
+ $('ground8').hidden=true;
  $('world7').classList.toggle('deep8',cam8===0);
  if(cam8===0){look8(g,w,h,both,focus,other);return}
- const free=field||mode==='road',t=focus.s||0;
- const alpha=field?-focus.h:wide? .25 :free? -focus.h : .16-.79*clip((t+5)/(arc+10),0,1)*pi/2;
+ const free=field||mode==='road';
+ const alpha=field?-focus.h:.25;
  const c=cs(alpha),s=sn(alpha),map=wide&&!field;
  const far=hyp(other.x-focus.x,other.y-focus.y);
  const weight=free||!ghost9?0:.46*clip((38-far)/13,0,1);
@@ -1992,7 +2055,7 @@ function axis9(id,key){
  pads9.push({reset,held:()=>owner!==null});
 }
 axis9('pedal9','y');axis9('wheel9','x');
-$('wide7').onclick=()=>{cam8=(cam8+1)%3;wide=cam8===2;repaint()};
+$('wide7').onclick=()=>{cam8=(cam8+1)%2;wide=cam8===1;repaint()};
 window.addEventListener('resize',()=>{if(pads9.some(q=>q.held()))suspend()});
 let ghost9=true;
 $('ghost9').onclick=()=>{ghost9=!ghost9;press($('ghost9'),ghost9);repaint()};
@@ -2135,7 +2198,7 @@ function repaint(){
  if(!f)return;
  driveDraw(both);if(hudSize!==-1)hud(f);
  txt('speed7',round(f.speed));txt('time7',(clock/100).toFixed(2)+'s');
- txt('wide7',['近景','全景','前方'][cam8]);
+ txt('wide7',['近景3D','全景2D'][cam8===0?1:0]);
  const turning=Math.abs(f.steer)>.004,brake=f.pedal<-.02,gas=f.pedal>.02;
  const hot=f.tires.flatMap((q,i)=>q.ratio>=1?[names6[i]]:[]),beta=Math.atan2(f.v,Math.max(.1,f.u))*180/pi;
  const done=auto&&t>=runs[observe].frames.length-1;
