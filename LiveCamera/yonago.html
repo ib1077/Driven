@@ -2,7 +2,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#0a1927;color:#eff7ff;max-width:840px;padding:14px 12px 32px;font:15px/1.5 system-ui}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font-size:22px;margin:0;letter-spacing:.06em}small,footer,summary{font-size:12px;color:#b4cada}a,button{font:inherit;display:block;border:0;color:inherit;text-decoration:none;border-radius:11px;padding:10px 6px;background:#203d55;cursor:pointer;text-align:center}nav{margin:14px 0 8px}nav button,.links a{flex:1;font-weight:bold;font-size:14px}nav button span{display:block;font-size:12px;font-weight:400}button[aria-pressed=true],#load{background:#80e4d4;color:#062b32;font-weight:bold}#path{color:#c9dfe9;font-size:13px;text-align:center;padding:4px 0 10px}section{border-radius:14px;background:#112b40;padding:11px;margin-bottom:10px}h2,h3{margin:0;font-size:16px}h3{font-size:14px;color:#a4e1df;margin:14px 0 6px}.warn{color:#ffce82;font-weight:600}.stop{background:#572839;color:#ffe0d7;border-left:4px solid #ff796d;padding:6px;margin:5px 0}.links{display:flex;gap:5px;margin:8px 0 0}.links a{font-size:13px;padding:11px 2px}.news{background:none;border-radius:0;text-align:left;border-top:1px solid #335063;padding:7px 0;font-size:14px}.news small{color:#ffce82}#clock{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grid button{overflow:hidden;padding:0 0 5px;font-size:14px}.grid small{display:block}.grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#06121c;display:block;margin-bottom:4px}#load{width:100%;margin-top:10px}label{padding:6px 0;display:block}input{accent-color:#80e4d4}details{padding:8px 0}summary{cursor:pointer}dialog{background:#122d43;color:white;border:none;border-radius:14px;padding:10px;width:min(96%,800px)}dialog::backdrop{background:#000c}dialog img{display:block;margin:8px auto;max-height:65vh;max-width:100%;width:100%;object-fit:contain}#refresh{font-size:13px;padding:9px}#notice{font-size:13px;margin:6px 0}#route{font-weight:bold;color:#80e4d4}footer a{margin:5px 0}#more{margin:4px 0}#more summary{font-size:14px}button:disabled{opacity:.6}@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
-#meet{margin-top:12px}#meet a{font-size:13px}#options{display:flex;gap:5px;margin:10px 0}#options button{flex:1;font-size:14px}#times a{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:15px;padding:9px;margin:4px 0}#times b{color:#92efde;font-size:18px}#rail{margin:8px 0}#rail div{padding:4px 0}#meet p{font-size:13px;margin:6px 0}.grid a{font-size:12px;padding:5px;background:transparent;color:#92efde}.grid button{width:100%}#snow{font-size:13px;margin-bottom:6px}#meeting{background:#143f4b;padding:10px;border-radius:8px}#meeting a{margin-top:6px}#rail .warn{font-size:14px}</style>
+#meet{margin-top:12px}#meet a{font-size:13px}#options{display:flex;gap:5px;margin:10px 0}#options button{flex:1;font-size:14px}#times a{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:15px;padding:9px;margin:4px 0}#times b{color:#92efde;font-size:18px}#rail{margin:8px 0}#rail div{padding:4px 0}#meet p{font-size:13px;margin:6px 0}.grid a{font-size:12px;padding:5px;background:transparent;color:#92efde}.grid button{width:100%}#snow{font-size:13px;margin-bottom:6px}#meeting{background:#143f4b;padding:10px;border-radius:8px}#meeting a{margin-top:6px}#rail .warn{font-size:14px}#photos .grid{grid-template-columns:1fr}#photos .grid img{height:auto;max-height:none;object-fit:contain}#big{touch-action:none;overflow:hidden;display:flex;align-items:center;justify-content:center;height:65dvh}#big img{height:auto;max-height:100%;width:auto;max-width:100%}</style>
 <a href="index.html" target="_self" style="display:inline-block;font-size:14px;padding:9px 13px;margin-bottom:9px">‹ 路線図</a><header><div><h1>峠んきょう <small>米子編</small></h1><div id="route"></div></div><button id="refresh">↻ 情報更新</button></header>
 <a target="_self" style="display:block;color:#ffdb95;background:#193e56;padding:9px 4px;margin:5px 0;border-radius:9px;text-align:center" href="eta.html">◷　到着時刻を試算　›</a><nav><button>鳥取・海沿い<span>鳥取道／山陰道</span></button><button>岡山県北<span>米子道／181号</span></button><button>倉敷へ<span>米子道／180号</span></button></nav>
 <div id="path"></div>
@@ -26,7 +26,7 @@
 </details><footer><details id="history"><summary>1月1日の発表記録（現在の規制とは別）</summary>
 <div id="past"></div>
 <a href="https://corp.w-nexco.co.jp/_data/7fb43557688e431f9e08d2fa50e654522749a2a0.pdf">1/1 15:30 米子道の解除見込みは1/2中・解除確定前 ↗</a></details>
-<details><summary>使い方・情報源・注意事項</summary>路線を選ぶと規制欄が切り替わります。規制の更新と画像の更新は別操作です。画像を押すと拡大します。取得時刻は端末で読み込んだ時刻です。画像内の撮影日時も確認してください。車や轍が写っていても通行可能とは限りません。<br>高速はiHighway中国地方の対象路線、県速報は鳥取県あんしんトリピーメール直近一覧から関連する道路見出しを抜粋。路線全体の情報を含み、区間外の規制も表示します。一般道や事故、解除の掲載漏れ、遅れがあります。鉄道はJR西日本の1月2日分の路線・特急の発表を要約。個別列車の運行・位置は公式ボタンから確認。取得から15分を過ぎた情報は参考扱い。日本時間表示。運転中の操作は禁止。<br>画像提供元　国土交通省中国地方整備局・鳥取県・岡山県・NEXCO西日本。通信料は利用者負担です。<a href="https://www.jartic.or.jp/map/">JARTIC ↗</a><a href="https://www.jma.go.jp/bosai/snow/">気象庁 今後の雪 ↗</a></details>峠んきょう 米子編　1.2.0</footer>
+<details><summary>使い方・情報源・注意事項</summary>路線を選ぶと規制欄が切り替わります。規制の更新と画像の更新は別操作です。画像を押すと拡大します。画像内の撮影日時も確認してください。車や轍が写っていても通行可能とは限りません。<br>高速はiHighway中国地方の対象路線、県速報は鳥取県あんしんトリピーメール直近一覧から関連する道路見出しを抜粋。路線全体の情報を含み、区間外の規制も表示します。一般道や事故、解除の掲載漏れ、遅れがあります。鉄道はJR西日本の1月2日分の路線・特急の発表を要約。個別列車の運行・位置は公式ボタンから確認。取得から15分を過ぎた情報は参考扱い。日本時間表示。運転中の操作は禁止。<br>画像提供元　国土交通省中国地方整備局・鳥取県・岡山県・NEXCO西日本。通信料は利用者負担です。<a href="https://www.jartic.or.jp/map/">JARTIC ↗</a><a href="https://www.jma.go.jp/bosai/snow/">気象庁 今後の雪 ↗</a></details>峠んきょう 米子編　1.2.0</footer>
 <dialog><header><strong id="caption"></strong><button id="close">閉じる ×</button></header><div id="big"></div><a id="source">提供元を開く ↗</a></dialog>
 <script>
 const $=s=>document.querySelector(s),m='https://www.cgr.mlit.go.jp/',n='https://ihighway.jp/',o='https://road-camera.pref.okayama.jp/',y='https://yukinavi.net/',mail='https://tori-bousai.jp/toripymail/detail.php?id='
@@ -106,14 +106,30 @@ function photos(){
  item(box,'h3',name);let grid=item(box,'div','','grid')
  for(let [label,url,src] of ls){
  let cell=item(grid,'div',''),b=item(cell,'button',''),im=new Image();item(cell,'a','元画像 ↗').href=url;im.alt=label;im.referrerPolicy='no-referrer';b.append(im);item(b,'div',label);let stamp=item(b,'small','読込中…')
- im.onload=()=>stamp.textContent=jst(Date.now()).slice(-5)+' 取得'
+ im.onload=()=>stamp.textContent=''
  im.onerror=()=>{if(!im.dataset.retry&&b.isConnected){im.dataset.retry='1';stamp.textContent='再試行中';im.src=url;return}stamp.textContent='取得失敗・公式へ ↗'}
  im.src=url+'?t='+start;setTimeout(()=>{if(!im.complete&&b.isConnected)stamp.textContent='受信待ち・公式へ ↗'},12000)
  b.onclick=()=>{if(!im.naturalWidth){window.open(src,'_blank','noopener');return}
- $('#caption').textContent=label+' ｜ '+stamp.textContent;$('#source').href=src;$('#big').replaceChildren(im);$('dialog').onclose=()=>b.prepend(im);$('dialog').showModal()}
+ $('#caption').textContent=label;$('#source').href=src;$('#big').replaceChildren(im);$('dialog').onclose=()=>{im.style.transform='';b.prepend(im)};$('dialog').showModal()}
  }}
- item(box,'small','画像は取得時刻を表示。撮影時刻は画像内で確認。','age')
+ item(box,'small','撮影時刻は画像内で確認。','age')
 }
+function magnify(box){
+ let z=1,x=0,y=0,dist=0,cx=0,cy=0
+ const paint=()=>{const el=box.firstElementChild;if(!el)return
+ const mx=Math.max(0,(el.clientWidth*z-box.clientWidth)/2),my=Math.max(0,(el.clientHeight*z-box.clientHeight)/2)
+ x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));el.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
+ const coords=e=>{let [a,b=a]=e.touches,r=box.getBoundingClientRect();return [(a.clientX+b.clientX)/2-r.left-r.width/2,(a.clientY+b.clientY)/2-r.top-r.height/2,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)]}
+ let moved=false
+ box.ontouchstart=e=>{if(e.touches.length===1)moved=false;else moved=true;[cx,cy,dist]=coords(e)}
+ box.ontouchend=e=>{if(e.touches.length)[cx,cy,dist]=coords(e)}
+ box.ontouchmove=e=>{e.preventDefault();moved=true;let [u,v,d]=coords(e),s=Math.min(6,Math.max(1,dist&&d?z*d/dist:z));x=u+(x-cx)*s/z;y=v+(y-cy)*s/z;z=s;cx=u;cy=v;dist=d;paint()}
+ box.onclick=e=>{if(moved){moved=false;return}let r=box.getBoundingClientRect();z=z>1?1:3;x=(r.left+r.width/2-e.clientX)*z;y=(r.top+r.height/2-e.clientY)*z;paint()}
+ const clear=()=>{z=1;x=y=0;moved=false;paint()}
+ box.closest('dialog').addEventListener('close',clear)
+ new MutationObserver(clear).observe(box,{childList:true})
+}
+magnify($('#big'))
 $('#close').onclick=()=>$('dialog').close()
 $('#load').onclick=photos;$('#refresh').onclick=update;$('#eco').onchange=()=>choose(index)
 function tick(){if(!$('#refresh').disabled)display();if(loaded&&Date.now()-start>=600000)$('.age').textContent='取得操作から10分以上経過。画像を更新してください。'}

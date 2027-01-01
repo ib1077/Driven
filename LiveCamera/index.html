@@ -28,17 +28,22 @@ body{max-width:620px;padding:12px;font-size:16px}#home{max-width:490px;margin:au
 </g></svg>
 <a class=temp target=_self href="yonago.html"><span>今回のみ</span>米子ルート　海沿い往復 <b>›</b></a>
 <aside><a href="https://www.jma.go.jp/bosai/forecast/">天気予報 ↗</a><a href="https://www.jma.go.jp/bosai/kaikotan/#zoom:9/lat:35.16/lon:134.31/">雨雲レーダー ↗</a></aside>
-<details><summary>使い方・注意事項</summary>北が上の模式図です。線の色は路線を表します。路線を選ぶと画像と気象庁の観測値を取得します。写真をタップで拡大。撮影時刻は画像内で確認してください。写真から通行可否は判断できません。停車中に操作してください。
+<details><summary>使い方・注意事項</summary>北が上の模式図です。線の色は路線を表します。路線を選ぶと画像と気象庁の観測値を取得します。写真をタップで拡大し、２本指でズームできます。路線図の地点名から写真へ移動します。撮影時刻は画像内で確認してください。写真から通行可否は判断できません。停車中に操作してください。
 <label><input id=eco type=checkbox> 峠付近の１台だけ表示</label>
 <a target=_self href="all.html">全路線のカメラ地図</a><a target=_self href="eta.html">到着時刻を試算</a>
 </details>
-<footer><details><summary>規制・観測の出典と注意事項</summary><a href="https://www.pref.tottori.lg.jp/223440.htm">鳥取県規制</a><a href="https://dosei.pref.okayama.jp/dourokisei/">岡山県規制</a><a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス</a><a href="https://www.jma.go.jp/bosai/forecast/">気象庁予報</a><br>気象庁データを加工。画像は国交省・鳥取県提供。表示時刻は画像読込完了の時刻で、写真が古い場合があります。画像から通行可否は判断できません。志戸坂峠の写真は両路線共通の参考画像です。色は規制を示しません。<br>個人用試作 0.0.7</details></footer>
+<footer><details><summary>規制・観測の出典と注意事項</summary><a href="https://www.pref.tottori.lg.jp/223440.htm">鳥取県規制</a><a href="https://dosei.pref.okayama.jp/dourokisei/">岡山県規制</a><a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス</a><a href="https://www.jma.go.jp/bosai/forecast/">気象庁予報</a><br>気象庁データを加工。画像は国交省・鳥取県提供。時刻は気象観測時刻です。積雪の「—」は観測なし、または未取得です。写真が古い場合があります。画像から通行可否は判断できません。志戸坂峠の写真は両路線共通の参考画像です。色は規制を示しません。<br>個人用試作 0.0.8</details></footer>
 
 </div>
-<div id=view hidden><header><button id=back>‹ 路線</button><span id=title></span><button id=reload>↻ 更新</button></header>
-<div id=profile></div><article id=pics></article>
-<small>タップで拡大　｜　撮影時刻は画像内</small><div id=stamp></div>
-<main>気温・積雪深・直近1時間の降雪量<br><small id=when></small><div id=obs></div><small>観測所の値です。峠の路面とは異なります。</small></main>
+<style>
+#panel{position:sticky;top:0;z-index:3;background:#0a1e30;padding:7px 0 5px;box-shadow:0 5px 10px #07192b77}#view header{margin:0}#flow{color:var(--accent);text-align:center;font-size:14px;margin:3px auto}#profile{display:flex;position:relative;background:#16364d;border-radius:13px;padding:3px}#profile:before{content:'';position:absolute;left:7%;right:7%;top:17px;height:4px;background:var(--accent)}#profile button{background:none;position:relative;flex:1;padding:0 0 4px;font-weight:600;font-size:clamp(11px,3.4vw,16px);white-space:nowrap}#profile button:before{content:'';display:block;margin:10px auto 6px;width:8px;height:8px;background:#16364d;border:2px solid var(--accent);border-radius:50%}#profile button.here{color:var(--accent)}#profile button.here:before{background:var(--accent);box-shadow:0 0 0 4px #ffffff35}
+#view #pics{display:flex;flex-direction:column;gap:14px}#view #pics button:nth-child(n){width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;background:#183950;padding:0;overflow:hidden}#pics strong{font-size:19px;letter-spacing:0;text-align:left;padding:7px 12px}#pics span{color:var(--accent);font-size:15px;padding:0 12px}#view #pics img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:auto 3/2;max-height:none;object-fit:contain;margin:0}
+#view #obs{display:block;margin:8px 0}#view #obs div{background:transparent;display:flex;align-items:center;justify-content:space-between;padding:5px 3px;font-size:clamp(14px,4.2vw,18px)}#view #obs b{font-size:inherit}#obs time{font-size:.9em;color:#c6dfed}#when:empty{display:none}#stamp:not(:empty){color:#ffcd89}#modal{max-width:100vw;width:100vw;padding:8px;background:#081723}#zoom{height:70dvh;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center}#zoom canvas{max-width:100%;max-height:100%;cursor:zoom-in}
+@media(max-height:460px){#flow{display:none}#panel{position:static}#zoom{height:58dvh}}
+</style>
+<div id=view hidden><div id=panel><header><button id=back>‹ 路線</button><span id=title></span><button id=reload>↻ 更新</button></header>
+<div id=flow></div><div id=profile></div></div>
+<div id=stamp></div><div id=when></div><div id=obs></div><article id=pics></article>
 <section><span>規制 未確認</span><a href="https://www.jartic.or.jp/map/">JARTIC ↗</a><a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTop_00_0.html">国交省 ↗</a></section>
 <aside><a href="https://dosei.pref.okayama.jp/dourokisei/">岡山県規制 ↗</a><a href="https://www.pref.tottori.lg.jp/223440.htm">鳥取県規制 ↗</a></aside></div><dialog id=modal><header><span id=caption></span><button onclick="modal.close()">閉じる ×</button></header><div id=zoom></div><aside><a id=source>撮影地点の公式ページ ↗</a></aside></dialog>
 <script>
@@ -59,35 +64,65 @@ function route(){
  $('#view').hidden=i<0;$('#home').hidden=i>=0;scrollTo(0,0)
  if(i<0)return
  tab=i;$('#title').textContent=['国道373号','国道53号 黒尾峠','E29 鳥取道'][i]
- let token=run;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===run)refresh()}))
+ diagram();let token=run;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===run)refresh()}))
 }
 window.onhashchange=route
+function magnify(box){
+ let z=1,x=0,y=0,dist=0,cx=0,cy=0
+ const paint=()=>{const el=box.firstElementChild;if(!el)return
+ const mx=Math.max(0,(el.clientWidth*z-box.clientWidth)/2),my=Math.max(0,(el.clientHeight*z-box.clientHeight)/2)
+ x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));el.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
+ const coords=e=>{let [a,b=a]=e.touches,r=box.getBoundingClientRect();return [(a.clientX+b.clientX)/2-r.left-r.width/2,(a.clientY+b.clientY)/2-r.top-r.height/2,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)]}
+ let moved=false
+ box.ontouchstart=e=>{if(e.touches.length===1)moved=false;else moved=true;[cx,cy,dist]=coords(e)}
+ box.ontouchend=e=>{if(e.touches.length)[cx,cy,dist]=coords(e)}
+ box.ontouchmove=e=>{e.preventDefault();moved=true;let [u,v,d]=coords(e),s=Math.min(6,Math.max(1,dist&&d?z*d/dist:z));x=u+(x-cx)*s/z;y=v+(y-cy)*s/z;z=s;cx=u;cy=v;dist=d;paint()}
+ box.onclick=e=>{if(moved){moved=false;return}let r=box.getBoundingClientRect();z=z>1?1:3;x=(r.left+r.width/2-e.clientX)*z;y=(r.top+r.height/2-e.clientY)*z;paint()}
+ const clear=()=>{z=1;x=y=0;moved=false;paint()}
+ box.closest('dialog').addEventListener('close',clear)
+ new MutationObserver(clear).observe(box,{childList:true})
+}
+magnify($('#zoom'))
+function diagram(){
+ const ends=['佐用 → 智頭','津山 → 鳥取','佐用 → 鳥取'][tab]
+ const names=[['志戸坂','駒帰上','駒帰下','樽見','智頭'],['黒尾1','黒尾6-2','市ノ瀬'],['大原','あわくら','志戸坂','大内橋','用瀬','鳥取南']][tab]
+ $('#view').style.setProperty('--accent',['#9dcaff','#ffce81','#86ead1'][tab])
+ $('#flow').textContent=ends
+ $('#profile').replaceChildren()
+ pick().forEach((a,i)=>{
+ let b=document.createElement('button');b.textContent=names[sets[tab].indexOf(a)];b.onclick=()=>{let card=$('#pics').children[i];if(card)scrollBy(0,card.getBoundingClientRect().top-$('#panel').offsetHeight-8)}
+ $('#profile').append(b)})
+ mark(0)
+}
+function mark(i){Array.from($('#profile').children).forEach((b,k)=>b.classList.toggle('here',k===i))}
+function track(){if($('#view').hidden)return
+ let i=0;Array.from($('#pics').children).forEach((e,k)=>{if(e.getBoundingClientRect().top<$('#panel').offsetHeight+90)i=k})
+ if(scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=$('#pics').childElementCount-1
+ mark(i)}
+window.addEventListener('scroll',track,{passive:true})
 function draw(){
-let list=pick(),points=tab===2?[[18,71],[75,47],[134,28],[297,74]]:tab===1?[[156,29],[204,52],[297,74]]:[[116,28],[153,43],[177,51],[227,63],[325,77]],ridge='M0 76L43 65L75 47L116 28L156 29L177 51L204 52L227 63L297 74L325 77L360 77'
-if(eco.checked)points=[points[[0,0,2][tab]]];$('#pics').style.setProperty('--n',list.length);$('#profile').innerHTML='<svg viewBox="0 0 360 108"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#397e94"/><stop offset="1" stop-color="#102c43"/></linearGradient></defs><path fill="#19374b" d="M0 62L60 28L82 41L140 12L210 46L260 28L360 67V99H0Z"/><path fill="url(#g)" d="'+ridge+'V108H0Z"/><path fill="none" stroke="#9be4dd" stroke-width="3" d="'+ridge+'"/><g fill="white" font-size="16"><text x="3" y="46">'+(tab===2?'大原':tab===1?'奈義':'西粟倉')+'</text><text x="104" y="18">'+(tab===1?'黒尾峠':'志戸坂峠')+'</text><text x="318" y="61">智頭</text></g>'+points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffcd79" stroke="#10283c"/>').join('')+'</svg>'
-$('#pics').replaceChildren()
-list.forEach(([name,key,id])=>{
-let btn=document.createElement('button'),img=new Image(),url=id?M+'cctv/tottori/'+key+'.jpg':Y+key+'/camera.jpg'
-
-let time=document.createElement('small')
-time.textContent='取得中…';img.alt=name;btn.append(img,name,time);$('#pics').append(btn)
-img.onload=()=>time.textContent=fmt(Date.now()).slice(-5)+' 取得'
-img.onerror=()=>{if(!img.dataset.retry&&!controller.signal.aborted){img.dataset.retry='1';img.src=url;return}img.hidden=true;btn.style.paddingTop='12px';time.textContent='未取得・公式へ ↗'}
-controller.signal.addEventListener('abort',()=>{if(!img.complete)img.removeAttribute('src')})
-img.src=url+'?t='+last
-btn.onclick=()=>{
-if(img.hidden){window.open(id?M+'tottori/livecam_road/detail.php?point='+id:Y+key+'/index.html','_blank','noopener');return}
-if(!img.complete)return
-$('#caption').textContent=name+' ｜ '+time.textContent
-$('#zoom').replaceChildren()
-if(img.naturalWidth){let canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d').drawImage(img,0,0);canvas.style.cssText='display:block;width:100%;max-height:67vh;object-fit:contain';$('#zoom').append(canvas)}
-$('#source').href=id?M+'tottori/livecam_road/detail.php?point='+id:Y+key+'/index.html';$('#modal').showModal()}
-})}
+ const signal=controller.signal
+ $('#pics').replaceChildren()
+ pick().forEach(([name,key,id],i)=>{
+ const btn=document.createElement('button'),im=new Image(),txt=document.createElement('span'),label=document.createElement('strong')
+ const url=id?M+'cctv/tottori/'+key+'.jpg':Y+key+'/camera.jpg',src=id?M+'tottori/livecam_road/detail.php?point='+id:'https://yukinavi.net/i/data/'+key+'/index.html'
+ label.textContent=name;txt.textContent='読込中…';im.alt='';im.referrerPolicy='no-referrer';btn.append(label,txt,im);$('#pics').append(btn)
+ const failed=()=>{if(!btn.isConnected)return;im.hidden=true;txt.textContent='公式で見る ↗';track()}
+ im.onload=()=>{im.hidden=false;txt.textContent='拡大 ⤢';track()}
+ im.onerror=()=>{if(signal.aborted)return;if(!im.dataset.retry){im.dataset.retry=1;im.src=url;return}failed()}
+ signal.addEventListener('abort',()=>{if(!im.complete){im.removeAttribute('src');failed()}})
+ btn.onclick=()=>{if(!im.naturalWidth){window.open(src,'_blank','noopener');return}
+ $('#caption').textContent=name;$('#source').href=src
+ let canvas=document.createElement('canvas');canvas.width=im.naturalWidth;canvas.height=im.naturalHeight;canvas.getContext('2d').drawImage(im,0,0);$('#zoom').replaceChildren(canvas);$('#modal').showModal()}
+ im.src=url+'?t='+last
+ })
+ track()
+}
 const jst=t=>new Date(+new Date(t)+9*H).toISOString(),fmt=t=>jst(t).slice(5,16).replace('T',' '),get=async p=>{let r=await fetch(J+p,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error();return r.text()}
 function refresh(){
 controller?.abort();controller=new AbortController();let c=controller;setTimeout(()=>c.abort(),18000);last=Date.now();let n=++run
-$('#title').textContent=['国道373号','国道53号 黒尾峠','E29 鳥取道'][tab];$('#stamp').textContent=fmt(last)+' 更新（日本時間）';draw()
-$('#when').textContent='取得中…';$('#obs').replaceChildren()
+$('#title').textContent=['国道373号','国道53号 黒尾峠','E29 鳥取道'][tab];$('#stamp').textContent='';draw()
+$('#when').textContent='観測値を確認中…';$('#obs').replaceChildren()
 ;(async()=>{
 let t=Date.parse((await get('amedas/data/latest_time.txt')).trim())
 if(last-t>H/2||t>last+60000)throw Error()
@@ -99,12 +134,12 @@ let data={}
 await Promise.all(stations.map(async ([s,k])=>{try{data[k]=JSON.parse(await get('amedas/data/point/'+k+'/'+file+'.json'))[key]}catch{}}))
 if(!Object.values(data).some(Boolean))throw Error()
 if(n!==run)return
-$('#when').textContent=fmt(t)+' 観測　— は未取得・観測なし'
-$('#obs').innerHTML=stations.map(([s,k])=>{let v=(a,u)=>{let [x,q]=data[k]?.[a]||[];return q===0&&Number.isFinite(x)?x+u:'—'};return '<div>'+s+'<br><b>'+v('temp','℃')+'</b><br>積雪 '+v('snow','cm')+'<br>降雪 '+v('snow1h','cm')+'</div>'}).join('')
-})().catch(()=>{if(n===run)$('#when').textContent='観測未取得・時刻が古い可能性あり'})
+$('#when').textContent=''
+$('#obs').innerHTML=stations.map(([s,k])=>{let v=(a,u)=>{let [x,q]=data[k]?.[a]||[];return q===0&&Number.isFinite(x)?(a==='temp'?x.toFixed(1):x)+u:'—'};return '<div><span>'+s+'</span><b>'+v('temp','℃')+'</b><span>積雪 '+v('snow','cm')+'</span><time>'+fmt(t).slice(-5)+'時点</time></div>'}).join('')
+})().catch(()=>{if(n===run)$('#when').textContent='観測値なし'})
 
 }
 $('#reload').onclick=refresh;route()
-setInterval(()=>{if(!$('#view').hidden&&Date.now()-last>600000)$('#stamp').textContent=fmt(last)+' 更新操作から10分以上経過。必要に応じて更新してください。'},15000)
+setInterval(()=>{if(!$('#view').hidden&&Date.now()-last>600000)$('#stamp').textContent='10分以上経過　↻ 更新してください'},15000)
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
 </script></html>
