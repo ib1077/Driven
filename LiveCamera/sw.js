@@ -1,1 +1,4 @@
-self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('<meta charset=utf-8>通信できません。規制・路面状況は未確認です。接続後に再読み込みしてください。',{headers:{'Content-Type':'text/html'}})))})
+const name='touge-003',paths=['./','index.html','chizu.html','yonago.html','192.png','512.png','manifest.webmanifest'].map(p=>new URL(p,self.registration.scope).href)
+self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(paths)).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(self.clients.claim())
+self.onfetch=e=>{if(paths.includes(e.request.url))e.respondWith(fetch(e.request).then(async r=>{if(r.ok)await(await caches.open(name)).put(e.request,r.clone());return r}).catch(()=>caches.match(e.request)))}

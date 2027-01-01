@@ -1,57 +1,9 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#102b40"><title>峠んきょう｜智頭</title><link rel=manifest href="manifest.webmanifest"><base target="_blank">
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#0a1927"><link rel=manifest href=manifest.webmanifest><title>峠んきょう</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:10px;max-width:940px;background:#0a1e30;color:#eefaff;font:14px system-ui}header,nav,section,article,aside{display:flex;align-items:center;gap:6px}header{justify-content:space-between}strong{font-size:21px;letter-spacing:2px}small,footer{color:#adc8d9;font-size:12px}button,a{cursor:pointer;text-decoration:none;background:#203f56;border:0;color:inherit;border-radius:8px;padding:9px;font:inherit;text-align:center}a,nav button{flex:1}button.active{background:#9de6df;color:#082236;font-weight:bold}section{color:#ffe5a0;background:#382f24;padding:6px;border-radius:9px;margin:9px 0;font-size:13px}section a{background:#58452d;padding:8px 2px}svg{display:block;width:100%;max-height:27vh;margin:auto}article{align-items:stretch}article button{padding:0;flex:1;min-width:0;overflow:hidden;font-size:12px;line-height:24px}img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#061421;color:#ffe4a8;font-size:11px}article img{max-height:22vh}aside{margin:7px 0}aside a{font-size:12px;padding:10px 1px}main{background:#112f46;border-radius:10px;padding:10px;margin-top:9px}#obs{display:flex;justify-content:space-between;gap:6px;margin:6px 0}#obs div{flex:1;background:#1c415a;border-radius:6px;padding:6px;font-size:12px}b{color:#a4ede6;font-size:16px}footer{line-height:1.75}dialog{width:min(95%,650px);background:#143450;border:none;color:white;border-radius:12px}dialog::backdrop{background:#000b}dialog img{max-height:69vh}#pop div{display:grid;grid-template-columns:1.6fr repeat(3,1fr);text-align:center;margin:5px 0}#pop div span:first-child{text-align:left}#pop{font-size:13px}#stamp{font-size:11px;color:#c1d7e5}details a{display:inline-block;margin:3px}summary{cursor:pointer}@media(orientation:landscape) and (max-height:540px){body{padding:4px 12px}section{margin:3px 0;padding:2px}button,section a{padding:5px}article img{max-height:26vh}svg{max-height:28vh}header strong{font-size:16px}}
-</style>
-<header><strong>峠んきょう</strong><span id=stamp></span><button id=reload>↻ 更新</button></header>
-<section><span>規制 未確認</span><a href="https://www.jartic.or.jp/map/">JARTIC ↗</a><a href="https://www.road-info-prvs.mlit.go.jp/roadinfo/sp/spTop_00_0.html">国交省 ↗</a></section>
-<nav><button class=active>国道373</button><button>黒尾・53</button><button>E29 鳥取道</button></nav>
-<div id=profile></div><article id=pics></article>
-<small>縦断図は模式図。写真で拡大。撮影時刻不明・古い画像に注意</small>
-<aside><a href="https://www.jma.go.jp/bosai/kaikotan/#zoom:9/lat:35.16/lon:134.31/">今後の雨 ↗<br>時間軸で＋12h</a><a href="https://tenki.jp/lite/radar/7/36/rainmesh.html">岡山の雨雲 ↗<br>tenki.jp</a><a href="https://tenki.jp/lite/forecast/7/36/6620/33203/">津山の予報 ↗<br>tenki.jp</a></aside>
-<main>気温・積雪深・直近1時間の降雪量<br><small id=when></small><div id=obs></div><small>観測所の値です。峠の路面とは異なります。</small></main>
-<main>降水確率　<small>各6時間の開始時刻（日本時間）</small><div id=pop></div></main>
-<aside><a href="https://www.cgr.mlit.go.jp/tottori/livecam_road/index.php">国交省カメラ</a><a href="https://yukinavi.net/all/y.html">雪みちNavi</a><a href="https://road-camera.pref.okayama.jp/">岡山県冬期道路</a></aside>
-<footer><details><summary>規制・観測の出典と注意事項</summary><a href="https://www.pref.tottori.lg.jp/223440.htm">鳥取県規制</a><a href="https://dosei.pref.okayama.jp/dourokisei/">岡山県規制</a><a href="https://www.jma.go.jp/bosai/amedas/">気象庁アメダス</a><a href="https://www.jma.go.jp/bosai/forecast/">気象庁予報</a><br>気象庁データを加工。画像は国交省・鳥取県提供。表示時刻は取得操作の時刻で、写真が古い場合があります。画像から通行可否は判断できません。志戸坂峠の写真は両路線共通の参考画像です。色は規制を示しません。<br>個人用試作 0.0.1</details></footer>
-<dialog id=modal><header><span id=caption></span><button onclick="modal.close()">閉じる ×</button></header><img id=large alt="画像なし"><aside><a id=source>撮影地点の公式ページ ↗</a></aside></dialog>
-<script>
-const $=s=>document.querySelector(s),J='https://www.jma.go.jp/bosai/',M='https://www.cgr.mlit.go.jp/',Y='https://yukinavi.net/data/',H=3600000
-const sets=[[['志戸坂峠','sitosaka','sitosaka'],['駒帰 上','108'],['駒帰 下','180'],['樽見','179'],['智頭','174']],[['黒尾1','kuroo1','kuroo1'],['黒尾6-2','kuroo6-2_','kuroo6_2'],['市ノ瀬','itinose_','ichinose1']],[['大原IC','ohara2','ohara'],['あわくらTN','awakura','awakura'],['志戸坂峠','sitosaka','sitosaka'],['大内橋','ouchi','ochi']]]
-let tab=0,last=0,run=0
-function draw(){
-let list=sets[tab],points=tab===2?[[18,71],[75,47],[134,28],[297,74]]:tab===1?[[156,29],[204,52],[297,74]]:[[116,28],[153,43],[177,51],[227,63],[325,77]],ridge='M0 76L43 65L75 47L116 28L156 29L177 51L204 52L227 63L297 74L325 77L360 77'
-$('#profile').innerHTML='<svg viewBox="0 0 360 108"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#397e94"/><stop offset="1" stop-color="#102c43"/></linearGradient></defs><path fill="#19374b" d="M0 62L60 28L82 41L140 12L210 46L260 28L360 67V99H0Z"/><path fill="url(#g)" d="'+ridge+'V108H0Z"/><path fill="none" stroke="#9be4dd" stroke-width="3" d="'+ridge+'"/><g fill="white" font-size="12"><text x="3" y="46">'+(tab===2?'大原':tab===1?'奈義':'西粟倉')+'</text><text x="104" y="18">'+(tab===1?'黒尾峠':'志戸坂峠')+'</text><text x="315" y="61">智頭</text></g>'+points.map(([x,y],i)=>'<path stroke="#d9f6ff" fill="none" d="M'+x+' '+y+'L'+(360*(i+.5)/list.length)+' 104"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#ffcd79" stroke="#10283c"/>').join('')+'</svg>'
-$('#pics').replaceChildren()
-list.forEach(([name,key,id])=>{
-let btn=document.createElement('button'),img=new Image(),url=id?M+'cctv/tottori/'+key+'.jpg':Y+key+'/camera.jpg'
-img.alt='画像なし';img.src=url;btn.append(img,name);$('#pics').append(btn)
-btn.onclick=()=>{$('#caption').textContent=name+' ｜ 撮影時刻に注意';$('#large').src=url;$('#source').href=id?M+'tottori/livecam_road/detail.php?point='+id:Y+key+'/index.html';$('#modal').showModal()}
-})}
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{tab=i;$('.active').classList.remove('active');b.classList.add('active');draw()})
-const jst=t=>new Date(+new Date(t)+9*H).toISOString(),fmt=t=>jst(t).slice(5,16).replace('T',' '),get=async p=>{let r=await fetch(J+p,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();return r.text()}
-function refresh(){
-last=Date.now();let n=++run
-$('#stamp').textContent=fmt(last)+' 更新操作';draw()
-$('#when').textContent='取得中…';$('#obs').replaceChildren()
-;(async()=>{
-let t=Date.parse((await get('amedas/data/latest_time.txt')).trim())
-if(last-t>H/2||t>last+60000)throw Error()
-let data=JSON.parse(await get('amedas/data/map/'+jst(t).slice(0,19).replace(/\D/g,'')+'.json'))
-if(n!==run)return
-$('#when').textContent=fmt(t)+' 観測　— は未取得・観測なし'
-$('#obs').innerHTML=[['津山',66186],['奈義',66127],['智頭',69246]].map(([s,k])=>{let v=(a,u)=>{let [x,q]=data[k]?.[a]||[];return q===0&&Number.isFinite(x)?x+u:'—'};return '<div>'+s+'<br><b>'+v('temp','℃')+'</b><br>積雪 '+v('snow','cm')+'<br>降雪 '+v('snow1h','cm')+'</div>'}).join('')
-})().catch(()=>{if(n===run)$('#when').textContent='観測未取得・時刻が古い可能性あり'})
-$('#pop').textContent='取得中…'
-let start=Math.floor((last+9*H)/(6*H))*6*H-9*H,slots=[start,start+6*H,start+12*H]
-Promise.all([['330020','岡山北部'],['310010','鳥取東部']].map(async ([code,label])=>{
-try{let d=JSON.parse(await get('forecast/data/forecast/'+code.slice(0,2)+'0000.json'))[0],age=last-Date.parse(d.reportDatetime)
-if(!(age>=0&&age<15*H))throw Error()
-let a=d.timeSeries.find(s=>s.areas.some(x=>x.pops)),p=a.areas.find(x=>x.area.code===code).pops
-return '<div><span>'+label+'</span>'+slots.map(t=>{let v=p[a.timeDefines.findIndex(z=>Date.parse(z)===t)];return '<b>'+(/^\d+$/.test(v)?Number(v)+'%':'—')+'</b>'}).join('')+'</div><small>'+fmt(d.reportDatetime)+' 発表</small>'
-}catch{return '<p>'+label+'　予報未取得</p>'}
-})).then(rows=>{if(n===run)$('#pop').innerHTML='<div><span></span>'+slots.map(t=>'<small>'+fmt(t).slice(3,8).replace(' ','日')+'時</small>').join('')+'</div>'+rows.join('')})
-}
-$('#reload').onclick=refresh;refresh()
-function check(){if(!document.hidden&&Date.now()-last>=600000)refresh()}
-setInterval(check,30000);document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check)
-if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
-</script></html>
+*{box-sizing:border-box}body{background:#0a1927;color:#f5fafb;margin:0;font:15px/1.5 system-ui}main{max-width:520px;margin:auto;padding:clamp(18px,6vh,54px) 18px}header,footer{display:flex;align-items:center;justify-content:space-between}h1{margin:0;font-size:27px;letter-spacing:.08em}small,footer{font-size:12px;color:#abc4d4}a{background:#143449;border:1px solid #305065;margin:17px 0;display:block;position:relative;overflow:hidden;border-radius:18px;color:inherit;text-decoration:none;padding:18px 19px 14px}a:active{transform:scale(.985)}a:focus-visible{outline:3px solid #fff}h2{margin:4px 0;font-size:23px}b{color:#8fe4d7;font-size:13px}a+a b{color:#ffd197}svg{width:100%;display:block;margin-top:9px}i{position:absolute;right:17px;top:19px;font:26px system-ui}p{color:#c4d8e5;margin:0;font-size:14px}footer{line-height:1.9}
+</style><main><header><h1>峠んきょう</h1><small>鳥取・岡山　0.0.3</small></header>
+<a href="chizu.html"><b>いつもの峠越え</b><i>→</i><h2>智頭・県境</h2><p>国道53号 ／ 国道373号 ／ E29 鳥取道</p>
+<svg viewBox="0 0 340 68" aria-hidden="true"><path fill="#215064" d="M0 59L66 14 91 28 135 3 206 48 258 17 340 63V68H0Z"/><path fill="#30687a" d="M0 65L70 39 119 60 190 23 255 57 290 42 340 67Z"/><path fill="none" stroke="#8fe4d7" stroke-width="3" d="M1 59L57 45 125 19 161 31 203 50 250 39 339 60"/><g fill="#ffce82"><circle cx="125" cy="19" r="5"/><circle cx="250" cy="39" r="5"/></g></svg></a>
+<a href="yonago.html"><b>臨時　2027年1月2日</b><i>→</i><h2>美作 → 米子 → 倉敷</h2><p>鳥取・海沿い ／ 岡山県北 ／ 倉敷への帰路</p><svg viewBox="0 0 340 68" aria-hidden="true"><path fill="#235576" d="M0 7Q80 33 160 13T340 8V0H0Z"/><path fill="none" stroke="#91daca" stroke-width="3" d="M20 25Q165 43 251 18L321 60M20 25L132 56H321"/><path fill="none" stroke="#ffce82" stroke-dasharray="5 4" stroke-width="3" d="M20 25L66 61"/><g fill="#ffce82"><circle cx="20" cy="25" r="5"/><circle cx="321" cy="60" r="5"/><circle cx="66" cy="61" r="5"/></g></svg><small>道路規制・カメラ・やくもでの合流</small></a>
+<footer>カメラは選んでから取得します。<br>出発前に公式の規制情報と発表時刻をご確認ください。</footer></main>
+<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')</script></html>
