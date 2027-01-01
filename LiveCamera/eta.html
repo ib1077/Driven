@@ -1,0 +1,82 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#0b2032"><title>希望的観測ナビ｜峠んきょう</title><link rel=manifest href=manifest.webmanifest>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:650px;background:#0b2032;color:#f4fafb;padding:12px;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}header,.row{display:flex;justify-content:space-between;align-items:center;gap:6px}h1{font-size:20px;margin:6px 0}h2{font-size:16px;margin:0 0 6px}a,button,input,select{font:inherit;background:#23465b;color:inherit;padding:10px 6px;text-align:center;border:0;border-radius:9px;text-decoration:none;min-width:0;cursor:pointer}input,select{width:100%;font-size:16px;color:#f7fffc;background:#092135;border:1px solid #406478;color-scheme:dark}section,details{background:#143247;border-radius:15px;margin:10px 0;padding:12px}small,label,footer{color:#bfd4de;font-size:12px}label,.row button,.row a{flex:1;min-width:0}button[aria-pressed=true],#go{background:#94ead8;color:#0c343d;font-weight:700}#go{width:100%;font-size:16px;margin-top:9px}#results button{border-radius:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;width:100%;text-align:right;padding:10px 4px;background:transparent;color:white;border-top:1px solid #355366}#results button[aria-pressed=true]{background:#245360;color:#a6ffef}#results button span:first-child{text-align:left}#results small{display:block;font-weight:400;font-size:11px}#results b{font-size:18px}#results .head{display:grid;grid-template-columns:1.15fr 1fr 1fr;text-align:right;padding:6px 4px}.head span:first-child{text-align:left}.warn{color:#ffd28c}#delta{padding:10px 0;font-weight:600;font-size:15px}summary{cursor:pointer;font-weight:bold}.leg{display:grid;grid-template-columns:1fr 70px 60px;gap:4px;margin-top:6px}.leg input{padding:8px 1px}.point{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;position:relative;border-left:3px solid #70ddc8;padding:7px 0 7px 15px;margin-left:6px}.point:before{content:'';position:absolute;left:-6px;width:9px;height:9px;background:#abf4e7;border-radius:50%}.point b{font-size:16px}.point button{font-size:12px;padding:6px}#results button:disabled{opacity:.5}p{margin:6px 0}#edit{margin-top:6px}#preset{background:#22475b;margin:6px 0}footer{margin-bottom:22px}#status{margin:10px 0;color:#ffce91}#status a{display:inline-block;font-size:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}#gate{width:auto;vertical-align:middle}#scale{font-size:12px}#results button span{align-self:center}
+</style>
+<header><a href="index.html">‹ 路線図</a><h1>希望的観測ナビ</h1><a href="yonago.html">米子編</a></header>
+<select id=preset aria-label="行程"><option>美作 ⇄ 米子（鳥取・海沿い往復）</option><option>美作 → 米子道 → 米子 → 倉敷</option><option>米子 → 米子道 → 倉敷</option><option>鳥取 → 智頭 → 佐用（E29）</option><option>自由入力 ｜ 下道・迂回など</option><option>下道 ｜ 美作 → R373・53・9 → 米子（距離入力）</option><option>下道 ｜ 美作 → 黒尾峠・R53・9 → 米子（距離入力）</option></select>
+<section>
+<div class=row><label>出発（日本時間）<input type=time id=start value="08:00"></label><label>到着希望（当日）<input type=time id=goal value="20:00"></label><button id=now style="flex:none;margin-top:17px">今から</button></div>
+<div id=edit><summary style="display:block"><span id=distance></span></summary>
+<div class=row id=delays><label>往路停止 分<input type=number min=0 max=1440 id=out value=60></label><label>米子滞在 分<input type=number min=0 max=1440 id=stay value=60></label><label>復路停止 分<input type=number min=0 max=1440 id=back value=60></label></div></div>
+<div id=gatebox><p><label><input type=checkbox id=gate> 米子出発の下限を仮定（18時は入力例）</label></p><input type=time id=earliest value="18:00" hidden></div>
+<small>停止は休憩・渋滞の合計。ICと迎え先の往復は米子滞在に含めてください。</small>
+<details style="padding:0"><summary>区間距離・途中の停止を編集</summary><div id=legs></div><button id=reset>初期値に戻す</button> <button id=add>＋ 区間</button></details>
+<button id=go>要所の到着時刻を試算</button>
+</section>
+<section id=output>
+<h2>速度別の比較</h2><div id=results></div><div id=delta></div>
+<div class=row><label>自由設定の平均速度（km/h）<input type=number min=1 max=130 id=speed value=30></label><label>到着前の停止を追加<button id=plus style="width:100%">＋30分</button></label></div>
+<div id=status></div>
+<small>解除前は通れません。速度は目標ではありません。見通せない停止時間は試算に含みません。</small></section>
+<section><h2 id=summary></h2><div id=points></div><p><small>「ここから」で通過済み区間を除き、現在時刻から残りを再計算。操作は停車中に。</small></p></section>
+<div class=row><a target=_blank href="https://ihighway.jp/">高速の規制 ↗</a><a target=_blank href="https://tori-bousai.jp/toripymail/">県速報 ↗</a></div>
+<details><summary>距離と試算の前提</summary><p>美作ICから佐用JCT経由で鳥取IC、はわい、大栄東伯、米子ICまで。海沿い往復では同じ道を逆順に戻ります。倉敷行きの場合は落合・北房・岡山JCT経由の倉敷ICまで。ドラぷら検索の参考距離を使用。鳥取〜佐用は概算。自宅・迎え先とIC間の距離は含みません。</p><p>走行中の仮の平均速度で全区間を一律計算。速度の推奨ではありません。停止は到着地点の後に追加し、往復の一括停止時間は各行程の終点直前に加算。待ち時間は米子滞在と重なる分を二重に数えません。通行止め、路面、渋滞、GPS実績は計算と連動していません。</p></details>
+<footer>峠んきょう 0.0.7 ｜ 試算専用・自動通信なし</footer>
+<script>
+const $=s=>document.getElementById(s),home=[['落合JCT',66.5],['北房JCT',15.9],['岡山JCT',43.9],['倉敷IC',8.5]],base=[
+[['佐用JCT',22.2],['鳥取IC',62.3],['はわいIC',32.5],['大栄東伯IC',13.5],['米子IC',34.3],['大栄東伯IC',34.3],['はわいIC',13.5],['鳥取IC',32.5],['佐用JCT',62.3],['美作IC',22.2]],
+[['落合JCT',35.5],['米子IC',66.5],...home],home,[['智頭IC付近',33],['佐用JCT',29.3]],[['目的地',100]],[['大原',''],['智頭',''],['鳥取',''],['米子','']],[['奈義',''],['智頭',''],['鳥取',''],['米子','']]]
+let trip,split,from,legs,chosen=2
+const num=id=>Number($(id).value),clock=id=>{let [h,m]=$(id).value.split(':').map(Number);return h*60+m},fmt=t=>{let v=Math.ceil(t-1e-7);return (v>=1440?(v<2880?'翌':Math.floor(v/1440)+'日後 '):'')+String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0')},dur=t=>Math.floor(t/60)+'時間'+String(t%60).padStart(2,'0')+'分'
+function load(){
+ trip=$('preset').selectedIndex;split=[5,2,0,0,0,0,0][trip];from=['美作IC','美作IC','米子IC','鳥取IC','出発地','美作','美作'][trip];$('legs').parentElement.open=trip>=4;legs=base[trip].map(([n,d])=>[n,d,0])
+ for(let k of ['out','stay','back'])$(k).value=trip<2?60:k==='out'?30:0
+ $('gate').checked=false;$('earliest').hidden=true;$('earliest').value='18:00';edit()
+}
+function edit(){
+ $('legs').innerHTML='<div class=leg><small>到着地点</small><small>区間 km</small><small>停止 分</small></div>'
+ legs.forEach((l,i)=>{let r=document.createElement('div');r.className='leg';l.forEach((v,j)=>{let a=document.createElement('input');a.value=v;a.setAttribute('aria-label',['地点','区間距離','次の区間前の停止'][j]);if(j){a.placeholder='入力';a.type='number';a.min=0;a.max=3000;a.step='any'}if(!j&&split&&i===split-1)a.readOnly=true;if(j===2&&i===legs.length-1){a.disabled=true;a.value=0}
+ a.oninput=()=>{legs[i][j]=j?Number(a.value):a.value;render()};r.append(a)});$('legs').append(r)})
+ $('stay').parentElement.hidden=$('back').parentElement.hidden=!split;$('gatebox').hidden=!split;$('out').parentElement.firstChild.textContent=split?'往路停止 分':'停止合計 分';$('add').hidden=trip!==4;render()
+}
+function calc(v){
+ let t=clock('start'),km=0,mid,wait=0,pts=[]
+ legs.forEach(([name,d,stop],i)=>{km+=d;t+=60*d/v
+ if(i+1===(split||legs.length))t+=num('out')
+ if(split&&i===legs.length-1)t+=num('back')
+ pts.push([name,km,t,i])
+ if(i+1===split)mid=t
+ if(i+1<legs.length)t+=stop
+ if(i+1===split){t+=num('stay');wait=$('gate').checked?Math.max(0,clock('earliest')-t):0;t+=wait;pts.push(['米子を出発',km,t,-1])}
+ })
+ return {t,mid,pts,km,wait}
+}
+function render(){
+ const R=$('results'),P=$('points');P.replaceChildren();$('delta').textContent=$('summary').textContent=$('distance').textContent=''
+ $('status').textContent='通行止め・除雪待ちは自動反映されません。'
+ if([...document.querySelectorAll('input')].some(a=>!a.disabled&&a.type!=='checkbox'&&(!a.value||!a.validity.valid))){R.textContent='時刻・距離・速度・停止時間を確認してください';return}
+ let vs=[80,60,45,num('speed')],total=calc(vs[chosen]),last=legs.at(-1)[0]
+ $('distance').textContent=from+(split?' → 米子 → ':' → ')+last+'　約'+total.km.toFixed(1)+' km'
+ R.innerHTML='<div class=head><span>平均 km/h</span><span>'+(split?'米子着':'走行のみ')+'</span><span id=end></span></div>';$('end').textContent=last+'着'
+ vs.forEach((v,i)=>{let {t,mid,km}=calc(v),b=document.createElement('button');b.setAttribute('aria-pressed',i===chosen);b.onclick=()=>{chosen=i;render()};b.innerHTML='<span>'+['順調','混雑','低速','自由'][i]+'　'+v+'</span><span>'+(split?fmt(mid):dur(Math.ceil(60*km/v)))+'</span><span><b>'+fmt(t)+'</b><small>'+dur(Math.ceil(t-clock('start')-1e-7))+'</small></span>';R.append(b)})
+ let gap=clock('goal')-Math.ceil(total.t-1e-7)
+ $('delta').textContent='平均'+vs[chosen]+'km/h ｜ 希望時刻'+(gap<0?'を'+dur(-gap)+'超過':'まで残り'+dur(gap))
+ $('delta').className=gap<0?'warn':''
+ if(split){
+ const leave=total.pts.find(p=>p[3]===-1)[2], limit=Math.floor(clock('goal')-(total.t-leave)+1e-7)
+ const tip=document.createElement('div');tip.textContent=limit<0?'復路だけで希望時刻を超えます':'希望時刻から逆算した米子IC出発　'+fmt(limit)+'まで'
+ $('delta').append(tip)}
+ $('summary').textContent='平均'+vs[chosen]+'km/h の通過目安'
+ function point(name,km,t,i){let row=document.createElement('div');row.className='point';let n=document.createElement('span');n.textContent=name+'　'+Number(km.toFixed(1))+'km';let b=document.createElement('b');b.textContent=fmt(t);row.append(n,b)
+ if(i>=0&&i<legs.length-1){let btn=document.createElement('button');btn.textContent='ここから';btn.onclick=()=>{from=name;legs=legs.slice(i+1);if(split&&i+1>=split){$('out').value=num('back')+(i+1===split?Math.max(num('stay'),$('gate').checked?clock('earliest')-Number(now().slice(0,2))*60-Number(now().slice(3)):0):0);split=0;$('gate').checked=false;$('earliest').hidden=true}else if(split)split-=i+1;
+ $('start').value=now();edit();scrollTo(0,0)};row.append(btn)}P.append(row)}
+ point(from,0,clock('start'),-1);total.pts.forEach(a=>point(...a))
+ let note=document.createElement('small');note.textContent='走行 '+dur(Math.ceil(total.km*60/vs[chosen]))+' ／ 待機・休憩等 '+dur(Math.round(total.t-clock('start')-total.km*60/vs[chosen]));P.append(note)
+}
+const now=()=>new Date(Date.now()+32400000).toISOString().slice(11,16)
+for(let k of ['start','goal','out','back','stay','earliest','speed'])$(k).oninput=()=>{if(k==='speed')chosen=3;render()}
+$('gate').onchange=()=>{$('earliest').hidden=!$('gate').checked;render()}
+$('now').onclick=()=>{$('start').value=now();render()};$('plus').onclick=()=>{let id=split?'back':'out';$(id).value=num(id)+30;render()}
+$('go').onclick=()=>{render();$('output').scrollIntoView()};$('add').onclick=()=>{legs.push(['到着地',0,0]);edit()}
+$('preset').onchange=$('reset').onclick=load;load()
+</script></html>

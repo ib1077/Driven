@@ -3,8 +3,8 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#0a1927;color:#eff7ff;max-width:840px;padding:14px 12px 32px;font:15px/1.5 system-ui}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}h1{font-size:22px;margin:0;letter-spacing:.06em}small,footer,summary{font-size:12px;color:#b4cada}a,button{font:inherit;display:block;border:0;color:inherit;text-decoration:none;border-radius:11px;padding:10px 6px;background:#203d55;cursor:pointer;text-align:center}nav{margin:14px 0 8px}nav button,.links a{flex:1;font-weight:bold;font-size:14px}nav button span{display:block;font-size:12px;font-weight:400}button[aria-pressed=true],#load{background:#80e4d4;color:#062b32;font-weight:bold}#path{color:#c9dfe9;font-size:13px;text-align:center;padding:4px 0 10px}section{border-radius:14px;background:#112b40;padding:11px;margin-bottom:10px}h2,h3{margin:0;font-size:16px}h3{font-size:14px;color:#a4e1df;margin:14px 0 6px}.warn{color:#ffce82;font-weight:600}.stop{background:#572839;color:#ffe0d7;border-left:4px solid #ff796d;padding:6px;margin:5px 0}.links{display:flex;gap:5px;margin:8px 0 0}.links a{font-size:13px;padding:11px 2px}.news{background:none;border-radius:0;text-align:left;border-top:1px solid #335063;padding:7px 0;font-size:14px}.news small{color:#ffce82}#clock{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.grid button{overflow:hidden;padding:0 0 5px;font-size:14px}.grid small{display:block}.grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#06121c;display:block;margin-bottom:4px}#load{width:100%;margin-top:10px}label{padding:6px 0;display:block}input{accent-color:#80e4d4}details{padding:8px 0}summary{cursor:pointer}dialog{background:#122d43;color:white;border:none;border-radius:14px;padding:10px;width:min(96%,800px)}dialog::backdrop{background:#000c}dialog img{display:block;margin:8px auto;max-height:65vh;max-width:100%;width:100%;object-fit:contain}#refresh{font-size:13px;padding:9px}#notice{font-size:13px;margin:6px 0}#route{font-weight:bold;color:#80e4d4}footer a{margin:5px 0}#more{margin:4px 0}#more summary{font-size:14px}button:disabled{opacity:.6}@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
 #meet{margin-top:12px}#meet a{font-size:13px}#options{display:flex;gap:5px;margin:10px 0}#options button{flex:1;font-size:14px}#times a{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:15px;padding:9px;margin:4px 0}#times b{color:#92efde;font-size:18px}#rail{margin:8px 0}#rail div{padding:4px 0}#meet p{font-size:13px;margin:6px 0}.grid a{font-size:12px;padding:5px;background:transparent;color:#92efde}.grid button{width:100%}#snow{font-size:13px;margin-bottom:6px}#meeting{background:#143f4b;padding:10px;border-radius:8px}#meeting a{margin-top:6px}#rail .warn{font-size:14px}</style>
-<a href="index.html" target="_self" style="display:inline-block;font-size:14px;padding:9px 13px;margin-bottom:9px">‹ エリア選択</a><header><div><h1>峠んきょう <small>米子編</small></h1><div id="route"></div></div><button id="refresh">↻ 情報更新</button></header>
-<nav><button>鳥取・海沿い<span>鳥取道／山陰道</span></button><button>岡山県北<span>米子道／181号</span></button><button>倉敷へ<span>米子道／180号</span></button></nav>
+<a href="index.html" target="_self" style="display:inline-block;font-size:14px;padding:9px 13px;margin-bottom:9px">‹ 路線図</a><header><div><h1>峠んきょう <small>米子編</small></h1><div id="route"></div></div><button id="refresh">↻ 情報更新</button></header>
+<a target="_self" style="display:block;color:#ffdb95;background:#193e56;padding:9px 4px;margin:5px 0;border-radius:9px;text-align:center" href="eta.html">◷　到着時刻を試算　›</a><nav><button>鳥取・海沿い<span>鳥取道／山陰道</span></button><button>岡山県北<span>米子道／181号</span></button><button>倉敷へ<span>米子道／180号</span></button></nav>
 <div id="path"></div>
 <section><div class="bar"><h2>通行止め情報</h2><small id="clock"></small></div>
 <div id="notice" aria-live="polite"></div>
@@ -95,8 +95,8 @@ async function update(){
  $('#refresh').disabled=false;display()
 }
 function choose(i){index=i;document.querySelectorAll('nav button').forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.onclick=()=>choose(k)})
- $('#route').textContent=i===2?'米子 → 倉敷':'美作 → 米子'
- $('#path').textContent=['大原 → 智頭 → 鳥取 → 琴浦 → 米子','美作 → 落合JCT → 湯原 → 蒜山 → 米子','米子 → 蒜山 → 落合JCT → 北房JCT → 倉敷'][i]
+ $('#route').textContent=i===2?'米子 → 倉敷':i===0?'美作 ⇄ 米子':'美作 → 米子'
+ $('#path').textContent=['佐用 ⇄ 大原 ⇄ 智頭 ⇄ 鳥取 ⇄ 琴浦 ⇄ 米子','美作 → 落合JCT → 湯原 → 蒜山 → 米子','米子 → 蒜山 → 落合JCT → 北房JCT → 倉敷'][i]
  $('#photos').replaceChildren();loaded=false;label();display()}
 function selection(){return $('#eco').checked?[[groups[index][0][0],[index?ic:groups[0][0][1][2]]],[groups[index][1][0],[groups[index][1][1][0]]]]:groups[index]}
 function label(){$('#load').textContent=(loaded?'↻ 画像を更新':'カメラを見る')+'　'+selection().flatMap(g=>g[1]).length+'台'}
@@ -119,6 +119,6 @@ $('#load').onclick=photos;$('#refresh').onclick=update;$('#eco').onchange=()=>ch
 function tick(){if(!$('#refresh').disabled)display();if(loaded&&Date.now()-start>=600000)$('.age').textContent='取得操作から10分以上経過。画像を更新してください。'}
 setInterval(tick,30000);window.onpageshow=tick;window.onoffline=tick
 $('#history').open=false
-choose(1);if(location.protocol==='file:')$('#refresh').textContent='県速報を開く ↗';else update()
+choose(0);if(location.protocol==='file:')$('#refresh').textContent='県速報を開く ↗';else update()
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
 </script></html>
